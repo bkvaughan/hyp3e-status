@@ -1,0 +1,185 @@
+:root {
+  --text: rgba(255, 255, 255, 0.92);
+  --muted: rgba(255, 255, 255, 0.6);
+  --line: rgba(255, 255, 255, 0.14);
+  --hover: rgba(255, 255, 255, 0.08);
+  --on: rgba(187, 153, 255, 0.28);
+  --on-line: #bb99ff;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --text: rgba(0, 0, 0, 0.87);
+  --muted: rgba(0, 0, 0, 0.6);
+  --line: rgba(0, 0, 0, 0.16);
+  --hover: rgba(0, 0, 0, 0.06);
+  --on: rgba(103, 58, 183, 0.16);
+  --on-line: #673ab7;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  /* The popover sits inside Owlbear's own panel, so stay transparent. */
+  background: transparent;
+  color: var(--text);
+  font: 13px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+main {
+  padding: 10px 12px 14px;
+}
+
+section + section {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.section-head,
+.token-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.section-head h2,
+.token-head strong {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.notice {
+  margin: 8px 12px;
+  color: var(--muted);
+}
+
+section .notice {
+  margin: 6px 0 0;
+}
+
+.error {
+  margin: 0 0 10px;
+  padding: 6px 8px;
+  border: 1px solid #e57373;
+  border-radius: 6px;
+  color: #e57373;
+  overflow-wrap: anywhere;
+}
+
+.picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(68px, 1fr));
+  gap: 4px;
+}
+
+.pick {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-height: 52px;
+  padding: 5px 2px 4px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 10.5px;
+  line-height: 1.15;
+  text-align: center;
+  cursor: pointer;
+}
+
+.pick:hover {
+  background: var(--hover);
+}
+
+.pick:focus-visible,
+.link:focus-visible {
+  outline: 2px solid var(--on-line);
+  outline-offset: 1px;
+}
+
+.pick.all {
+  border-color: var(--on-line);
+  background: var(--on);
+  color: var(--text);
+}
+
+.pick.some {
+  border-color: var(--on-line);
+  border-style: dashed;
+  color: var(--text);
+}
+
+.pick.none svg {
+  opacity: 0.55;
+}
+
+.link {
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  color: var(--on-line);
+  font: inherit;
+  cursor: pointer;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.tag {
+  padding: 0 5px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.tokens,
+.effects {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.token + .token {
+  margin-top: 10px;
+}
+
+.effects li {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 4px;
+  color: var(--muted);
+}
+
+.effects li svg {
+  flex: none;
+  margin-top: 1px;
+}
+
+.effects li span {
+  flex: 1;
+  min-width: 0;
+}
+
+.effects b {
+  color: var(--text);
+  font-weight: 600;
+}

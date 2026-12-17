@@ -1,0 +1,6 @@
+node_modules
+dist
+# Copyrighted rulebook text: reference only, never publish.
+hyp3e-vol-1_clean.txt
+# Working notes, to be deleted.
+docs/
