@@ -24,50 +24,31 @@
 
 body {
   margin: 0;
-  /* The popover sits inside Owlbear's own panel, so stay transparent. */
+  /* The picker sits inside Owlbear's own context menu, so stay transparent. */
   background: transparent;
   color: var(--text);
   font: 13px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 main {
-  padding: 10px 12px 14px;
+  padding: 6px 8px 8px;
 }
 
-section + section {
-  margin-top: 14px;
-  padding-top: 12px;
-  border-top: 1px solid var(--line);
-}
-
-h2 {
-  margin: 0 0 8px;
-  font-size: 13px;
-  font-weight: 600;
-  overflow-wrap: anywhere;
-}
-
-.section-head,
-.token-head {
+.actions {
   display: flex;
-  align-items: baseline;
-  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 4px;
 }
 
-.section-head h2,
-.token-head strong {
-  flex: 1;
-  min-width: 0;
-  overflow-wrap: anywhere;
+.link:disabled {
+  color: var(--muted);
+  cursor: default;
+  text-decoration: none;
 }
 
 .notice {
   margin: 8px 12px;
   color: var(--muted);
-}
-
-section .notice {
-  margin: 6px 0 0;
 }
 
 .error {
@@ -142,44 +123,3 @@ section .notice {
   text-decoration: underline;
 }
 
-.tag {
-  padding: 0 5px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.tokens,
-.effects {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.token + .token {
-  margin-top: 10px;
-}
-
-.effects li {
-  display: flex;
-  align-items: flex-start;
-  gap: 6px;
-  margin-top: 4px;
-  color: var(--muted);
-}
-
-.effects li svg {
-  flex: none;
-  margin-top: 1px;
-}
-
-.effects li span {
-  flex: 1;
-  min-width: 0;
-}
-
-.effects b {
-  color: var(--text);
-  font-weight: 600;
-}

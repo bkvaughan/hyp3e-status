@@ -4,12 +4,5 @@
   "manifest_version": 1,
   "description": "Mark tokens with Hyperborea 3E combat conditions.",
   "icon": "/hyp3e-status/icon.svg",
-  "background_url": "/hyp3e-status/background.html",
-  "action": {
-    "title": "Conditions",
-    "icon": "/hyp3e-status/icon.svg",
-    "popover": "/hyp3e-status/index.html",
-    "height": 460,
-    "width": 340
-  }
+  "background_url": "/hyp3e-status/background.html"
 }

@@ -20,8 +20,6 @@ const BADGE_KEY = `${ID}/badge`;
 const DIAG_REQUEST = `${ID}/diag-request`;
 const DIAG_RESPONSE = `${ID}/diag-response`;
 
-export type Role = "GM" | "PLAYER";
-
 export interface TokenView {
   id: string;
   name: string;
@@ -45,10 +43,6 @@ function toView(item: Item): TokenView {
 
 function isToken(item: Item): boolean {
   return item.layer === "CHARACTER" || item.layer === "MOUNT";
-}
-
-export function getRole(): Promise<Role> {
-  return OBR.player.getRole();
 }
 
 /** Calls back with the tokens in the scene now and after every change. Returns an unsubscribe. */
@@ -125,7 +119,7 @@ export async function registerContextMenu(): Promise<void> {
         },
       },
     ],
-    embed: { url: `${base}index.html?embed=1`, height: 232 },
+    embed: { url: `${base}index.html`, height: 250 },
   });
 }
 
@@ -282,7 +276,7 @@ export function startBadgeSync(): void {
   OBR.player.onChange(() => void run()); // role can change mid-session
   void run();
 
-  // The background page has no window, so let the panel ask what went wrong.
+  // The background page has no window, so let the picker ask what went wrong.
   OBR.broadcast.onMessage(DIAG_REQUEST, () => {
     void OBR.broadcast.sendMessage(DIAG_RESPONSE, lastError, { destination: "LOCAL" });
   });
